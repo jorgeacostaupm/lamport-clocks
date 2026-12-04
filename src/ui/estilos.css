@@ -1,0 +1,135 @@
+:root {
+  --fondo: #12101a;
+  --panel: #1c1828;
+  --texto: #ffffff;
+  --magenta: #c026d3;
+  --violeta: #850dca;
+  --rosa-claro: #f0abfc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, sans-serif;
+}
+
+.pagina { min-height: 100vh; padding: 16px 24px; }
+.centrado { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.subtitulo { opacity: 0.75; margin: 0; }
+.fila { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+.boton {
+  background: var(--magenta);
+  color: var(--texto);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.boton:hover { background: var(--violeta); }
+.boton.activo { background: var(--violeta); outline: 2px solid var(--rosa-claro); }
+.boton.grande { padding: 16px 40px; font-size: 1.3rem; }
+.enlace { color: var(--rosa-claro); }
+
+input[type="number"] {
+  background: var(--panel);
+  color: var(--texto);
+  border: 1px solid var(--magenta);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  width: 90px;
+}
+
+.cabecera { display: flex; justify-content: space-between; align-items: center; }
+.cabecera h2 { margin: 0; }
+.barra { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 16px 0 8px; }
+.ayuda { opacity: 0.8; margin: 8px 0; }
+.error { color: #ff6b9d; margin: 8px 0; font-weight: 600; }
+
+.lienzo-contenedor { overflow-x: auto; background: var(--panel); border-radius: 12px; padding: 8px; }
+.lienzo { display: block; }
+.lienzo.modo-evento .banda { cursor: crosshair; }
+.lienzo.modo-modificar .banda { cursor: pointer; }
+.lienzo .evento, .lienzo .mensaje { cursor: pointer; }
+
+.linea-proceso { stroke: var(--texto); stroke-width: 2; }
+.nombre-proceso { fill: var(--texto); font-size: 18px; font-weight: 700; }
+.marca-tiempo { fill: var(--texto); opacity: 0.4; font-size: 11px; }
+.circulo { fill: var(--panel); stroke: var(--texto); stroke-width: 2.5; }
+.circulo:hover { stroke: var(--violeta); }
+.circulo.seleccionado { fill: var(--magenta); stroke: var(--rosa-claro); }
+.reloj { fill: var(--texto); font-size: 13px; font-weight: 700; pointer-events: none; }
+.flecha { stroke: var(--rosa-claro); stroke-width: 2; }
+.mensaje:hover .flecha { stroke: var(--violeta); }
+
+.area-diseno { display: flex; gap: 16px; align-items: flex-start; }
+.zona-lienzo { flex: 1; min-width: 0; }
+
+.panel {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--panel);
+  border: 1px solid var(--magenta);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.panel-cabecera { display: flex; justify-content: space-between; align-items: center; }
+.panel-cabecera h3 { margin: 0; }
+
+.campo { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+.campo span { opacity: 0.75; }
+.panel select,
+.panel input[type="number"] {
+  width: 100%;
+  background: var(--fondo);
+  color: var(--texto);
+  border: 1px solid var(--magenta);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 1rem;
+}
+
+.seccion-mensajes h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--rosa-claro); }
+.seccion-mensajes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.seccion-mensajes li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--fondo);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.cerrar {
+  background: none;
+  border: none;
+  color: var(--texto);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.cerrar:hover { background: var(--violeta); }
+
+.valor-fijo {
+  background: var(--fondo);
+  border: 1px solid #3a3350;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--rosa-claro);
+}
+
+.boton.peligro { background: #7a1d4f; }
+.boton.peligro:hover { background: var(--violeta); }
